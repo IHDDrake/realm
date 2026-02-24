@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Realm</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; background: #0a0a12; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "{% static 'build/three.module.js' %}",
+      "three/addons/": "{% static 'examples/jsm/' %}"
+    }
+  }
+  </script>
+  <script>
+    window.REALM_FONT_URL = "{% static 'examples/fonts/helvetiker_bold.typeface.json' %}";
+  </script>
+  <script type="module" src="{% static 'landscape.js' %}"></script>
+</body>
+</html>
